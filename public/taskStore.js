@@ -126,8 +126,7 @@ export function createTask(payload, now) {
 
 /**
  * Returns a new task with the given payload merged onto an existing task.
- * Setting status to 'done' marks the task completed; any other status
- * leaves the existing completed flag untouched.
+ * The task is completed only when its status is 'done'.
  * @param {Task} existingTask
  * @param {TaskInput} payload
  * @param {number} now - timestamp to use for updatedAt
@@ -137,7 +136,7 @@ export function updateTask(existingTask, payload, now) {
   return {
     ...existingTask,
     ...payload,
-    completed: payload.status === 'done' ? true : existingTask.completed,
+    completed: payload.status === 'done',
     updatedAt: now,
   };
 }
