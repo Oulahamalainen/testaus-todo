@@ -712,4 +712,113 @@ describe('Todo E2E test cases', () => {
       });
     });
   });
+
+  describe('Priority filter', () => {
+    const tasks = [
+      {
+        id: 'high-task',
+        topic: 'High priority task',
+        priority: 'high',
+        status: 'todo',
+        description: '',
+        completed: false,
+        createdAt: 1,
+        updatedAt: 1,
+      },
+      {
+        id: 'medium-task',
+        topic: 'Medium priority task',
+        priority: 'medium',
+        status: 'todo',
+        description: '',
+        completed: false,
+        createdAt: 2,
+        updatedAt: 2,
+      },
+      {
+        id: 'low-task',
+        topic: 'Low priority task',
+        priority: 'low',
+        status: 'todo',
+        description: '',
+        completed: false,
+        createdAt: 3,
+        updatedAt: 3,
+      },
+    ];
+
+    it('shows tasks for the selected priority and restores all tasks with All', () => {
+      cy.visit('/', {
+        onBeforeLoad(window) {
+          window.localStorage.removeItem('todo_tasks_v1');
+        },
+      });
+
+      cy.get('#topic').type('High priority task');
+      cy.get('#priority').select('high');
+      cy.get('#save-btn').click();
+      cy.get('#topic').type('Medium priority task');
+      cy.get('#priority').select('medium');
+      cy.get('#save-btn').click();
+      cy.get('#topic').type('Low priority task');
+      cy.get('#priority').select('low');
+      cy.get('#save-btn').click();
+
+      cy.get('#task-list .task').should('have.length', 3);
+
+      cy.get('[data-priority-filter="high"]').click();
+      cy.get('#task-list .title').should('have.text', 'High priority task');
+      cy.get('[data-priority-filter="high"]').should(
+        'have.attr',
+        'aria-pressed',
+        'true',
+      );
+
+      cy.get('[data-priority-filter="medium"]').click();
+      cy.get('#task-list .title').should('have.text', 'Medium priority task');
+      cy.get('[data-priority-filter="low"]').click();
+      cy.get('#task-list .title').should('have.text', 'Low priority task');
+
+      cy.get('[data-priority-filter="all"]').click();
+      cy.get('#task-list .task').should('have.length', 3);
+      cy.get('#task-list .title').then(($titles) => {
+        const actualOrder = [...$titles].map((title) => title.textContent);
+        expect(actualOrder).to.deep.equal([
+          'High priority task',
+          'Medium priority task',
+          'Low priority task',
+        ]);
+      });
+      cy.get('[data-priority-filter="all"]').should(
+        'have.attr',
+        'aria-pressed',
+        'true',
+      );
+      cy.window().then((window) => {
+        expect(JSON.parse(window.localStorage.getItem('todo_tasks_v1'))).to.have
+          .length(3);
+      });
+    });
+
+    it('shows a message when no tasks match and restores the list when cleared', () => {
+      cy.visit('/', {
+        onBeforeLoad(window) {
+          window.localStorage.setItem(
+            'todo_tasks_v1',
+            JSON.stringify([tasks[1]]),
+          );
+        },
+      });
+
+      cy.get('[data-priority-filter="high"]').click();
+      cy.get('#task-list .task').should('not.exist');
+      cy.get('#empty-state')
+        .should('be.visible')
+        .and('have.text', 'No tasks match this priority.');
+
+      cy.get('[data-priority-filter="all"]').click();
+      cy.get('#task-list .title').should('have.text', 'Medium priority task');
+      cy.get('#empty-state').should('not.be.visible');
+    });
+  });
 });

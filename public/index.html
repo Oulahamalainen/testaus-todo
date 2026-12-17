@@ -56,10 +56,43 @@
     <section class="card">
       <div class="list-header">
         <h2>Tasks</h2>
-        <div class="legend">
-          <span class="pill low">Low</span>
-          <span class="pill medium">Med</span>
-          <span class="pill high">High</span>
+        <div
+          class="priority-filters"
+          role="group"
+          aria-label="Filter tasks by priority"
+        >
+          <button
+            type="button"
+            class="filter-button active"
+            data-priority-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="filter-button low"
+            data-priority-filter="low"
+            aria-pressed="false"
+          >
+            Low
+          </button>
+          <button
+            type="button"
+            class="filter-button medium"
+            data-priority-filter="medium"
+            aria-pressed="false"
+          >
+            Medium
+          </button>
+          <button
+            type="button"
+            class="filter-button high"
+            data-priority-filter="high"
+            aria-pressed="false"
+          >
+            High
+          </button>
         </div>
       </div>
       <ul id="task-list" class="task-list"></ul>

@@ -115,27 +115,39 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 4px;
 }
-.legend {
+.priority-filters {
   display: flex;
   gap: 6px;
   align-items: center;
+  flex-wrap: wrap;
 }
-.pill {
+.filter-button {
   background-color: #fff;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--text);
   font-size: 12px;
   font-weight: bold;
   padding: 2px 8px;
-  border-radius: 999px;
 }
-.pill.low {
+.filter-button.active {
+  border-color: var(--brand);
+}
+.filter-button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.filter-button.low {
   color: #2b8a6e;
 }
-.pill.medium {
+.filter-button.medium {
   color: #3f63cf;
 }
-.pill.high {
+.filter-button.high {
   color: #c3425b;
 }
 

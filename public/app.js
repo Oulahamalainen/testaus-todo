@@ -46,20 +46,43 @@ const list = /** @type {HTMLUListElement} */ (
 const emptyState = /** @type {HTMLElement} */ (
   document.getElementById('empty-state')
 );
+const priorityFilterButtons = document.querySelectorAll(
+  '[data-priority-filter]',
+);
 
 // State
 let tasks = loadTasks();
+let activePriorityFilter = 'all';
 
 // Render
 function render() {
   list.innerHTML = '';
+  priorityFilterButtons.forEach((button) => {
+    const isActive = button.dataset.priorityFilter === activePriorityFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+
   if (!tasks.length) {
+    emptyState.textContent = 'No tasks yet. Add your first task above.';
     emptyState.style.display = 'block';
     return;
   }
+
+  const visibleTasks = sortTasks(tasks).filter(
+    (task) =>
+      activePriorityFilter === 'all' ||
+      task.priority === activePriorityFilter,
+  );
+  if (!visibleTasks.length) {
+    emptyState.textContent = 'No tasks match this priority.';
+    emptyState.style.display = 'block';
+    return;
+  }
+
   emptyState.style.display = 'none';
 
-  sortTasks(tasks).forEach((t) => {
+  visibleTasks.forEach((t) => {
     const li = document.createElement('li');
     li.className = 'task' + (t.completed ? ' done' : '');
     li.dataset.id = t.id;
@@ -88,6 +111,13 @@ function render() {
     list.appendChild(li);
   });
 }
+
+priorityFilterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    activePriorityFilter = button.dataset.priorityFilter;
+    render();
+  });
+});
 
 // Form handling
 form.addEventListener('submit', (e) => {

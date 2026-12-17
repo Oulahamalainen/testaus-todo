@@ -16,6 +16,7 @@ A minimal full-stack JavaScript Todo application intended for learning unit test
 - Mark task as complete (toggle complete/undo)
 - Delete a task
 - Sorted list: not-done first, higher priority first, newest first
+- Filter tasks by priority, or show all tasks
 
 ### Getting started
 
@@ -62,7 +63,7 @@ A minimal full-stack JavaScript Todo application intended for learning unit test
   `public/app.js` only wires the DOM to `taskStore.js` and is intentionally left out of
   unit test scope.
 - Run tests with `npm test` (single run) or `npm run test:watch` (watch mode).
-- E2E tests (Cypress): target user flows—create, update, complete/undo, delete. Start the server with
-  `npm start` in one terminal and run `npm run test:e2e` in another terminal.
+- E2E tests (Cypress): target user flows—create, update, complete/undo, delete, and filter by
+  priority. Start the server with `npm start` in one terminal and run `npm run test:e2e` in another terminal.
 - Run both test suites with `npm run test:ci`. The same unit and E2E suites run automatically on
   pushes and pull requests through the GitHub Actions workflow in `.github/workflows/tests.yml`.
